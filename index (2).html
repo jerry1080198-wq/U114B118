@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>快速點餐系統</title>
+  <style>
+    :root {
+      --bg-page: #0080FF;
+      --bg-card: #FFFFFF;
+      --text-main: #332B25;
+      --text-sub: #766D64;
+      --border-color: #E7E0D6;
+      --primary: #A65B36;
+      --accent-light: #F8ECE3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    header {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .nav-area {
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-tag {
+      text-decoration: none;
+      background-color: var(--accent-light);
+      color: var(--primary);
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .logo-area {
+      text-align: center;
+    }
+
+    .logo-area h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .cart-area {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .cart-btn {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-badge {
+      background-color: var(--accent-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+    }
+
+    .product-section {
+      display: grid;
+      gap: 16px;
+    }
+
+    .section-banner {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-banner h2 {
+      font-size: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .first-time-badge {
+      background-color: var(--accent-light);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 180px 1fr;
+      position: relative;
+    }
+
+    .rank-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background-color: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .product-content {
+      padding: 16px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 10px;
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--text-main);
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .product-action {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .order-btn {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .order-btn:hover {
+      opacity: 0.92;
+    }
+
+    footer {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    footer h3 {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(51, 43, 37, 0.6);
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: grid;
+    }
+
+    .modal-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .option-section {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-title {
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .opt-btn {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 8px;
+      border-radius: 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .opt-btn.selected {
+      background-color: var(--accent-light);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border-color);
+      background-color: var(--accent-light);
+      color: var(--primary);
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .confirm-btn {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .confirm-btn:disabled {
+      background-color: #CCC;
+      cursor: not-allowed;
+    }
+
+    .cart-list {
+      display: grid;
+      gap: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cart-item-info h4 {
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .cart-item-info p {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: bold;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-sub);
+      padding: 24px 0;
+    }
+
+    .input-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .input-group label {
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .input-group input, .input-group select {
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+      }
+      .nav-area, .cart-area {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="nav-area">
+        <a href="#menu" class="nav-tag">人氣推薦飲料</a>
+      </div>
+      <div class="logo-area">
+        <h1>快速點餐系統</h1>
+      </div>
+      <div class="cart-area">
+        <button class="cart-btn" onclick="openCartModal()">
+          購物車 <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="menu" class="product-section">
+      <div class="section-banner">
+        <h2>店長推薦必點排行</h2>
+        <span class="first-time-badge">首次購買推薦：已為您預設黃金比例</span>
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+    </main>
+
+    <footer>
+      <div>
+        <h3>快速點餐系統｜手作茶飲</h3>
+        <p>嚴選台灣高山茶葉與小農鮮乳，新鮮現萃。</p>
+      </div>
+      <div>
+        <h3>營業時間</h3>
+        <p>週一至週日 10:00 - 21:30</p>
+      </div>
+      <div>
+        <h3>服務專線</h3>
+        <p>04-2631-8888</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="custom-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">飲品客製化</h3>
+        <button class="close-btn" onclick="closeCustomModal()">&times;</button>
+      </div>
+      <p id="modal-desc" style="color: var(--text-sub); font-size: 0.9rem;"></p>
+
+      <div class="option-section">
+        <div class="option-title">甜度選擇（預設黃金比例）</div>
+        <div class="option-grid" id="sugar-group">
+          <div class="opt-btn selected" onclick="selectOption(this, 'sugar')">微糖 (推薦)</div>
+          <div class="opt-btn" onclick="selectOption(this, 'sugar')">半糖</div>
+          <div class="opt-btn" onclick="selectOption(this, 'sugar')">無糖</div>
+        </div>
+      </div>
+
+      <div class="option-section">
+        <div class="option-title">冰塊選擇（預設黃金比例）</div>
+        <div class="option-grid" id="ice-group">
+          <div class="opt-btn selected" onclick="selectOption(this, 'ice')">微冰 (推薦)</div>
+          <div class="opt-btn" onclick="selectOption(this, 'ice')">去冰</div>
+          <div class="opt-btn" onclick="selectOption(this, 'ice')">正常冰</div>
+        </div>
+      </div>
+
+      <div class="qty-row">
+        <span class="option-title">購買數量</span>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeCustomQty(-1)">-</button>
+          <span id="custom-qty" style="font-weight: bold; min-width: 24px; text-align: center;">1</span>
+          <button class="qty-btn" onclick="changeCustomQty(1)">+</button>
+        </div>
+      </div>
+
+      <button class="confirm-btn" id="add-to-cart-btn" onclick="addToCart()">
+        加入購物車 - NT$ 0
+      </button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>購物車與結帳</h3>
+        <button class="close-btn" onclick="closeCartModal()">&times;</button>
+      </div>
+
+      <div class="cart-list" id="cart-list"></div>
+
+      <div id="checkout-form" style="display: none; gap: 12px;">
+        <div class="input-group">
+          <label for="customer-name">取餐人姓名 / 稱呼</label>
+          <input type="text" id="customer-name" placeholder="例如：陳先生 / 王小姐">
+        </div>
+        <div class="input-group">
+          <label for="pickup-type">取餐方式</label>
+          <select id="pickup-type">
+            <option value="現場自取">現場自取（約 10-15 分鐘）</option>
+            <option value="內用">內用</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="total-bar">
+        <span>總計金額</span>
+        <span id="cart-total" style="color: var(--primary);">NT$ 0</span>
+      </div>
+
+      <button class="confirm-btn" id="checkout-btn" onclick="submitOrder()" disabled>
+        確認送出訂單
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        rank: "TOP 1",
+        name: "黑糖珍珠鮮奶茶",
+        desc: "手炒黑糖慢火熬煮Q彈珍珠，搭配濃醇小農鮮乳，招牌必點。",
+        price: 65,
+        icon: "🧋"
+      },
+      {
+        id: 2,
+        rank: "TOP 2",
+        name: "阿里山金萱青茶",
+        desc: "海拔1200公尺高山茶葉，帶有淡雅奶香與清甜茶韻，回甘不澀。",
+        price: 40,
+        icon: "🍵"
+      },
+      {
+        id: 3,
+        rank: "TOP 3",
+        name: "鮮榨柳橙綠茶",
+        desc: "新鮮台灣柳丁現榨原汁，融合茉莉綠茶清香，果香十足。",
+        price: 60,
+        icon: "🍊"
+      },
+      {
+        id: 4,
+        rank: "店長推薦",
+        name: "芝士奶蓋紅茶",
+        desc: "嚴選斯里蘭卡紅茶為基底，覆蓋厚實鹹甜綿密起司奶蓋。",
+        price: 55,
+        icon: "🥛"
+      }
+    ];
+
+    let cart = [];
+    let currentProduct = null;
+    let currentSugar = "微糖 (推薦)";
+    let currentIce = "微冰 (推薦)";
+    let currentQty = 1;
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = products.map(p => `
+        <div class="product-card">
+          <span class="rank-badge">${p.rank}</span>
+          <div class="product-img">${p.icon}</div>
+          <div class="product-content">
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-action">
+              <span class="product-price">NT$ ${p.price}</span>
+              <button class="order-btn" onclick="openCustomModal(${p.id})">選擇規格</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCustomModal(productId) {
+      currentProduct = products.find(p => p.id === productId);
+      currentQty = 1;
+      currentSugar = "微糖 (推薦)";
+      currentIce = "微冰 (推薦)";
+
+      document.getElementById("modal-title").textContent = currentProduct.name;
+      document.getElementById("modal-desc").textContent = currentProduct.desc;
+      document.getElementById("custom-qty").textContent = currentQty;
+
+      resetOptionGroup("sugar-group", 0);
+      resetOptionGroup("ice-group", 0);
+
+      updateCustomPrice();
+      document.getElementById("custom-modal").classList.add("active");
+    }
+
+    function resetOptionGroup(groupId, defaultIndex) {
+      const buttons = document.getElementById(groupId).querySelectorAll(".opt-btn");
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle("selected", idx === defaultIndex);
+      });
+    }
+
+    function closeCustomModal() {
+      document.getElementById("custom-modal").classList.remove("active");
+    }
+
+    function selectOption(el, type) {
+      const parent = el.parentElement;
+      parent.querySelectorAll(".opt-btn").forEach(btn => btn.classList.remove("selected"));
+      el.classList.add("selected");
+
+      if (type === "sugar") currentSugar = el.textContent;
+      if (type === "ice") currentIce = el.textContent;
+    }
+
+    function changeCustomQty(delta) {
+      currentQty = Math.max(1, currentQty + delta);
+      document.getElementById("custom-qty").textContent = currentQty;
+      updateCustomPrice();
+    }
+
+    function updateCustomPrice() {
+      const subtotal = currentProduct.price * currentQty;
+      document.getElementById("add-to-cart-btn").textContent = `加入購物車 - NT$ ${subtotal}`;
+    }
+
+    function addToCart() {
+      const existingIndex = cart.findIndex(
+        item => item.id === currentProduct.id && item.sugar === currentSugar && item.ice === currentIce
+      );
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += currentQty;
+      } else {
+        cart.push({
+          id: currentProduct.id,
+          name: currentProduct.name,
+          price: currentProduct.price,
+          sugar: currentSugar,
+          ice: currentIce,
+          qty: currentQty
+        });
+      }
+
+      updateCartBadge();
+      closeCustomModal();
+    }
+
+    function updateCartBadge() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = totalCount;
+    }
+
+    function openCartModal() {
+      renderCart();
+      document.getElementById("cart-modal").classList.add("active");
+    }
+
+    function closeCartModal() {
+      document.getElementById("cart-modal").classList.remove("active");
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById("cart-list");
+      const formEl = document.getElementById("checkout-form");
+      const checkoutBtn = document.getElementById("checkout-btn");
+      const totalEl = document.getElementById("cart-total");
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<div class="empty-msg">購物車目前是空的，快去挑選喜歡的飲品吧！</div>`;
+        formEl.style.display = "none";
+        checkoutBtn.disabled = true;
+        totalEl.textContent = "NT$ 0";
+        return;
+      }
+
+      formEl.style.display = "grid";
+      checkoutBtn.disabled = false;
+
+      let totalAmount = 0;
+      listEl.innerHTML = cart.map((item, index) => {
+        const subtotal = item.price * item.qty;
+        totalAmount += subtotal;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <p>${item.sugar} / ${item.ice}｜單價 NT$ ${item.price}</p>
+            </div>
+            <div class="cart-item-controls">
+              <button class="qty-btn" onclick="updateCartItemQty(${index}, -1)">-</button>
+              <span style="font-weight: bold; min-width: 20px; text-align: center;">${item.qty}</span>
+              <button class="qty-btn" onclick="updateCartItemQty(${index}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = `NT$ ${totalAmount}`;
+    }
+
+    function updateCartItemQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartBadge();
+      renderCart();
+    }
+
+    function submitOrder() {
+      const nameInput = document.getElementById("customer-name").value.trim() || "貴賓";
+      const pickupType = document.getElementById("pickup-type").value;
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const orderNo = Math.floor(100 + Math.random() * 900);
+
+      alert(
+        `✅ 訂單已成功送出！\n\n` +
+        `取餐編號：#${orderNo}\n` +
+        `取餐人：${nameInput}\n` +
+        `方式：${pickupType}\n` +
+        `總金額：NT$ ${totalAmount}\n\n` +
+        `感謝您的訂購，我們將立即為您製作！`
+      );
+
+      cart = [];
+      document.getElementById("customer-name").value = "";
+      updateCartBadge();
+      closeCartModal();
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
