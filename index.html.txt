@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>快速點餐系統</title>
+  <style>
+    body { font-family: "Microsoft JhengHei", sans-serif; max-width: 600px; margin: 20px auto; padding: 0 15px; background: #f9f9f9; }
+    h1 { text-align: center; color: #333; }
+    .card { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 15px; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+    .item:last-child { border-bottom: none; }
+    button { background: #007bff; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    .btn-clear { background: #dc3545; }
+    .btn-clear:hover { background: #a71d2a; }
+    .total { font-size: 1.2em; font-weight: bold; text-align: right; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🥤 快速點餐系統</h1>
+  
+  <div class="card">
+    <h3>飲品菜單</h3>
+    <div id="menu"></div>
+  </div>
+
+  <div class="card">
+    <h3>已選餐點</h3>
+    <div id="cart">目前尚未點餐</div>
+    <div class="total" id="total">總金額：$0</div>
+    <div style="text-align: right; margin-top: 10px;">
+      <button class="btn-clear" onclick="clearCart()">清空重選</button>
+      <button onclick="submitOrder()">送出訂單</button>
+    </div>
+  </div>
+
+  <script>
+    const menuItems = [
+      { id: 1, name: "招牌珍珠奶茶", price: 55 },
+      { id: 2, name: "四季春青茶", price: 35 },
+      { id: 3, name: "翡翠檸檬綠", price: 50 },
+      { id: 4, name: "黑糖鮮奶", price: 65 }
+    ];
+    let cart = [];
+
+    function renderMenu() {
+      const menuEl = document.getElementById("menu");
+      menuEl.innerHTML = menuItems.map(item => `
+        <div class="item">
+          <span>${item.name} - $${item.price}</span>
+          <button onclick="addToCart(${item.id})">加入</button>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(m => m.id === id);
+      cart.push(item);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartEl = document.getElementById("cart");
+      const totalEl = document.getElementById("total");
+      if (cart.length === 0) {
+        cartEl.innerHTML = "目前尚未點餐";
+        totalEl.innerText = "總金額：$0";
+        return;
+      }
+      cartEl.innerHTML = cart.map((item, idx) => `
+        <div class="item">
+          <span>${idx + 1}. ${item.name}</span>
+          <span>$${item.price}</span>
+        </div>
+      `).join("");
+      const sum = cart.reduce((acc, cur) => acc + cur.price, 0);
+      totalEl.innerText = `總金額：$${sum}`;
+    }
+
+    function clearCart() {
+      cart = [];
+      renderCart();
+    }
+
+    function submitOrder() {
+      if (cart.length === 0) return alert("請先選擇飲品！");
+      alert("訂單已送出！總金額：$" + cart.reduce((acc, cur) => acc + cur.price, 0));
+      clearCart();
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
